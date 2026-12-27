@@ -10,6 +10,10 @@
 **发布页**：[GitHub Releases](https://github.com/mixie64/KINTHREAD/releases/latest)  
 **当前版本下载**：[KINTHREAD-win64-v0.1.0.zip](https://github.com/mixie64/KINTHREAD/releases/download/v0.1.0/KINTHREAD-win64-v0.1.0.zip)（Windows x86_64，解压后双击 `KINTHREAD.exe`）
 
+![KINTHREAD 主菜单](screenshots/readme/main_menu.png)
+
+*主菜单：黄昏村落、篝火旁的家人与「A Story of Love and Generations」*
+
 ---
 
 ## 一、游戏是什么
@@ -155,6 +159,10 @@ KINTHREAD 将亲属制度作为重要的模拟维度，让玩家能够调整不�
 - 不同群体之间的空间关系。
 - 人口迁徙和聚落变化。
 
+![世界地图与氏族活动区域图层](screenshots/readme/clan_territory.png)
+
+*世界地图：居民头顶的婚姻爱心、氏族活动区域图层与右侧图例、世界见闻与新制度发现通知*
+
 环境条件也会影响社会发展。当前版本已实现地形、肥力、食物与木材丰歉等资源条件，它们会影响人物的生存、人口增长与群体竞争；气候参数、自然灾害与部落空间分布图层属于后续扩展方向。
 
 空间分布与社会关系相互影响。婚姻可能使不同地区的人们建立联系，迁徙可能改变原有群体的成员结构，人口聚集也可能促进新的组织形成。
@@ -213,9 +221,17 @@ KINTHREAD 的时间尺度跨越多个世代。
 
 以个体为中心，观察父母、子女、兄弟姐妹、伴侣及其他亲属关系。
 
+![标准谱系图：以 Ego 为中心查看亲属关系](screenshots/readme/genealogy_ego.png)
+
+*标准谱系图：以 Ego 为中心查看父母、子女、同辈亲属与伴侣关系*
+
 **婚姻网络**
 
 观察不同世系、氏族和部落之间的婚姻联系。
+
+![标准谱系图：密集亲属网络与悬停关系详情](screenshots/readme/genealogy_network.png)
+
+*标准谱系图：密集亲属网络、婚姻连线与悬停关系详情*
 
 **制度观察**
 
