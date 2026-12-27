@@ -1,0 +1,135 @@
+{
+	"config_version": 1,
+	"allowed_marriage_forms": ["monogamy"],
+	"map": {
+		"width": 64,
+		"height": 36,
+		"tile_size": 16
+	},
+	"terrains": [
+		{
+			"id": 0,
+			"key": "plain",
+			"name": "平原",
+			"passable": true,
+			"move_cost": 1.0,
+			"food_max": 4.0,
+			"food_regen": 0.05,
+			"wood_max": 1.0,
+			"wood_regen": 0.01,
+			"fertility_bonus": 0.25,
+			"farmable": true,
+			"color": "#93ac5d"
+		},
+		{
+			"id": 1,
+			"key": "forest",
+			"name": "森林",
+			"passable": true,
+			"move_cost": 1.7,
+			"food_max": 8.0,
+			"food_regen": 0.10,
+			"wood_max": 12.0,
+			"wood_regen": 0.04,
+			"fertility_bonus": 0.05,
+			"farmable": false,
+			"color": "#3a7043"
+		},
+		{
+			"id": 2,
+			"key": "river",
+			"name": "河流",
+			"passable": false,
+			"move_cost": 0.0,
+			"food_max": 2.0,
+			"food_regen": 0.08,
+			"wood_max": 0.0,
+			"wood_regen": 0.0,
+			"fertility_bonus": 0.6,
+			"farmable": false,
+			"color": "#4a86b2"
+		},
+		{
+			"id": 3,
+			"key": "mountain",
+			"name": "山地",
+			"passable": false,
+			"move_cost": 0.0,
+			"food_max": 0.3,
+			"food_regen": 0.0,
+			"wood_max": 0.5,
+			"wood_regen": 0.0,
+			"fertility_bonus": 0.0,
+			"farmable": false,
+			"color": "#867c6d"
+		},
+		{
+			"id": 4,
+			"key": "ocean",
+			"name": "海洋",
+			"passable": false,
+			"move_cost": 0.0,
+			"food_max": 1.5,
+			"food_regen": 0.06,
+			"wood_max": 0.0,
+			"wood_regen": 0.0,
+			"fertility_bonus": 0.0,
+			"farmable": false,
+			"color": "#35618a"
+		}
+	],
+	"environments": {
+		"abundant": {
+			"ocean_fraction": 0.0,
+			"mountain_fraction": 0.05,
+			"river_fraction": 0.045,
+			"forest_fraction": 0.38,
+			"elevation_freq": 0.03,
+			"moisture_freq": 0.045,
+			"ridge_freq": 0.02,
+			"island_falloff": false,
+			"food_multiplier": 1.3,
+			"wood_multiplier": 1.2,
+			"fertility_multiplier": 1.15
+		},
+		"arid": {
+			"ocean_fraction": 0.0,
+			"mountain_fraction": 0.14,
+			"river_fraction": 0.012,
+			"forest_fraction": 0.1,
+			"elevation_freq": 0.04,
+			"moisture_freq": 0.06,
+			"ridge_freq": 0.025,
+			"island_falloff": false,
+			"food_multiplier": 0.15,
+			"wood_multiplier": 0.35,
+			"fertility_multiplier": 0.7
+		},
+		"island": {
+			"ocean_fraction": 0.42,
+			"mountain_fraction": 0.09,
+			"river_fraction": 0.03,
+			"forest_fraction": 0.3,
+			"elevation_freq": 0.035,
+			"moisture_freq": 0.05,
+			"ridge_freq": 0.022,
+			"island_falloff": true,
+			"food_multiplier": 0.45,
+			"wood_multiplier": 0.85,
+			"fertility_multiplier": 0.85
+		},
+		"custom": {
+			"ocean_fraction": 0.0,
+			"mountain_fraction": 0.05,
+			"river_fraction": 0.045,
+			"forest_fraction": 0.38,
+			"elevation_freq": 0.03,
+			"moisture_freq": 0.045,
+			"ridge_freq": 0.02,
+			"island_falloff": false,
+			"food_multiplier": 1.3,
+			"wood_multiplier": 1.2,
+			"fertility_multiplier": 1.15
+		}
+	}
+}

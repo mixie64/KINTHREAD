@@ -1,0 +1,33 @@
+{
+	"version": 1,
+	"environments": [
+		{
+			"id": "abundant",
+			"name": "丰饶之地",
+			"description": "土地肥沃，食物产量较高。人口会快速增长，如何分配土地将成为主要挑战。",
+			"challenge": "人口快速增长，土地分配",
+			"food_yield_multiplier": 1.25
+		},
+		{
+			"id": "arid",
+			"name": "干旱之地",
+			"description": "降水稀少，食物产量较低。家庭之间会为有限的资源展开竞争。",
+			"challenge": "家庭竞争，资源分配",
+			"food_yield_multiplier": 0.8
+		},
+		{
+			"id": "island",
+			"name": "孤岛",
+			"description": "资源种类有限，缺乏外部援助。社会互助与亲属网络尤为重要。",
+			"challenge": "外部援助缺失，社会互助",
+			"food_yield_multiplier": 0.9
+		},
+		{
+			"id": "custom",
+			"name": "自定义世界",
+			"description": "由你在创世时自由设定部落、氏族、人口、地图与自然资源。",
+			"challenge": "自定义初始世界",
+			"food_yield_multiplier": 1.0
+		}
+	]
+}

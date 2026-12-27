@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pages/divine_page.gd" id="1_script"]
+
+[node name="DivinePage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "神权"
+
+[node name="PointsCard" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Margin/Content/PointsCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PointsLabel" type="Label" parent="Scroll/Margin/Content/PointsCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.239216, 0.180392, 1)
+theme_override_font_sizes/font_size = 38
+text = "当前神恩点数：—"
+
+[node name="Caption" type="Label" parent="Scroll/Margin/Content/PointsCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "神恩点数是本局最重要的策略资源之一：现在使用，还是留到最后的灾难？"
+autowrap_mode = 3
+
+[node name="Phase7Card" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Margin/Content/Phase7Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content/Phase7Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "阶段 7 · 神权操作（尚未接入）"
+
+[node name="Body" type="Label" parent="Scroll/Margin/Content/Phase7Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "· 创造：增加人口、食物或土地
+· 赐福：改善某个人的健康或财富
+· 立法：修改一项社会制度
+· 干预：改变一次人物关系或事件结果"
+autowrap_mode = 3

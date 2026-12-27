@@ -1,0 +1,181 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_scene.gd" id="1_scene"]
+[ext_resource type="Script" path="res://scripts/world/world_renderer.gd" id="2_renderer"]
+[ext_resource type="Script" path="res://scripts/world/world_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogs/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogs/slot_dialog.tscn" id="5_slot"]
+[ext_resource type="Script" path="res://scripts/ui/metric_bar.gd" id="6_metrics"]
+
+[node name="WorldScene" type="Node2D"]
+script = ExtResource("1_scene")
+
+[node name="WorldRenderer" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_renderer")
+
+[node name="WorldCamera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+zoom = Vector2(1, 1)
+script = ExtResource("3_camera")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HudRoot" type="Control" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="HUD/HudRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/HudRoot/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HudRoot/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Row1" type="HBoxContainer" parent="HUD/HudRoot/TopBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EnvLabel" type="Label" parent="HUD/HudRoot/TopBar/Margin/VBox/Row1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CreamLabel"
+text = "世界"
+
+[node name="YearLabel" type="Label" parent="HUD/HudRoot/TopBar/Margin/VBox/Row1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CreamLabel"
+text = "第 0 年"
+
+[node name="PopLabel" type="Label" parent="HUD/HudRoot/TopBar/Margin/VBox/Row1"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"CreamSoftLabel"
+text = "人口 0"
+
+[node name="MetricBar" type="Control" parent="HUD/HudRoot/TopBar/Margin/VBox/Row1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("6_metrics")
+
+[node name="TickLabel" type="Label" parent="HUD/HudRoot/TopBar/Margin/VBox/Row1"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"CreamSoftLabel"
+text = "tick 0"
+horizontal_alignment = 2
+
+[node name="MenuButton" type="Button" parent="HUD/HudRoot/TopBar/Margin/VBox/Row1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 44)
+layout_mode = 2
+theme_type_variation = &"HeaderButton"
+text = "菜单"
+
+[node name="Row2" type="HBoxContainer" parent="HUD/HudRoot/TopBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PauseButton" type="Button" parent="HUD/HudRoot/TopBar/Margin/VBox/Row2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+theme_type_variation = &"HeaderButton"
+text = "暂停"
+
+[node name="StepButton" type="Button" parent="HUD/HudRoot/TopBar/Margin/VBox/Row2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+theme_type_variation = &"HeaderButton"
+text = "单步"
+
+[node name="SpeedBar" type="HBoxContainer" parent="HUD/HudRoot/TopBar/Margin/VBox/Row2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Spacer" type="Control" parent="HUD/HudRoot/TopBar/Margin/VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="InfoCard" type="PanelContainer" parent="HUD/HudRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -274.0
+offset_right = 366.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_type_variation = &"CardPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/HudRoot/InfoCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HudRoot/InfoCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="InfoTitle" type="Label" parent="HUD/HudRoot/InfoCard/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+theme_override_font_sizes/font_size = 19
+text = "居民"
+
+[node name="InfoBody" type="Label" parent="HUD/HudRoot/InfoCard/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+theme_override_constants/line_spacing = 2
+text = "信息"
+autowrap_mode = 3
+
+[node name="InfoClose" type="Button" parent="HUD/HudRoot/InfoCard/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 15
+text = "关闭"
+
+[node name="PauseMenu" parent="HUD/HudRoot" instance=ExtResource("4_pause")]
+unique_name_in_owner = true
+visible = false
+
+[node name="SlotDialog" parent="HUD/HudRoot" instance=ExtResource("5_slot")]
+unique_name_in_owner = true
+visible = false

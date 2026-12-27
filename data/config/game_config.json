@@ -1,0 +1,30 @@
+{
+	"config_version": 1,
+	"game": {
+		"title": "KINTHREAD",
+		"subtitle": "A Story of Love and Generations",
+		"english_title": "A Story of Love and Generations",
+		"version": "0.1.0",
+		"start_year": 0,
+		"years_per_turn": 5,
+		"total_years": 60,
+		"initial_population": 20,
+		"population_cap": 50,
+		"initial_divine_points": 10,
+		"max_divine_points": 20,
+		"save_slot_count": 3
+	},
+	"random": {
+		"streams": [
+			"population",
+			"marriage",
+			"birth",
+			"death",
+			"economy",
+			"events",
+			"crisis",
+			"world",
+			"agent"
+		]
+	}
+}

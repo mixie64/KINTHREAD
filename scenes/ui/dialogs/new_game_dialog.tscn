@@ -1,0 +1,185 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogs/new_game_dialog.gd" id="1_script"]
+
+[node name="NewGameDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.06, 0.05, 0.62)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(1180, 0)
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 38
+text = "创造新世界"
+
+[node name="Columns" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Left" type="VBoxContainer" parent="Center/Card/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="OrgTitle" type="Label" parent="Center/Card/VBox/Columns/Left"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+theme_override_font_sizes/font_size = 23
+text = "社会组织"
+
+[node name="OrgOptions" type="VBoxContainer" parent="Center/Card/VBox/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Middle" type="VBoxContainer" parent="Center/Card/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="WorldTitle" type="Label" parent="Center/Card/VBox/Columns/Middle"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+theme_override_font_sizes/font_size = 23
+text = "地图与地形"
+
+[node name="WorldOptions" type="VBoxContainer" parent="Center/Card/VBox/Columns/Middle"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Right" type="VBoxContainer" parent="Center/Card/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ResourceTitle" type="Label" parent="Center/Card/VBox/Columns/Right"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+theme_override_font_sizes/font_size = 23
+text = "自然资源"
+
+[node name="ResourceOptions" type="VBoxContainer" parent="Center/Card/VBox/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SeedLabel" type="Label" parent="Center/Card/VBox/Columns/Right"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+theme_override_font_sizes/font_size = 21
+text = "随机种子（可选）"
+
+[node name="SeedInput" type="LineEdit" parent="Center/Card/VBox/Columns/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+placeholder_text = "留空随机"
+max_length = 10
+
+[node name="HintLabel" type="Label" parent="Center/Card/VBox/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="ErrorLabel" type="Label" parent="Center/Card/VBox/Columns/Right"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.239216, 0.180392, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="MarriageTitle" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+theme_override_font_sizes/font_size = 21
+text = "允许的婚姻形式"
+
+[node name="MarriageForms" type="HBoxContainer" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="MarriageHint" type="Label" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.239216, 0.180392, 1)
+theme_override_font_sizes/font_size = 14
+text = "至少需要保留一种婚姻形式。"
+autowrap_mode = 3
+
+[node name="TutorialRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TutorialCheck" type="CheckBox" parent="Center/Card/VBox/TutorialRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+button_pressed = true
+text = "开始后显示新手指引"
+
+[node name="TutorialHint" type="Label" parent="Center/Card/VBox/TutorialRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"CaptionLabel"
+theme_override_font_sizes/font_size = 15
+text = "首次进入世界时，一步步认识界面与主要功能，可随时跳过。"
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="CancelButton" type="Button" parent="Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 52)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+theme_override_font_sizes/font_size = 22
+text = "取消"
+
+[node name="ConfirmButton" type="Button" parent="Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 52)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 24
+text = "开始创世"

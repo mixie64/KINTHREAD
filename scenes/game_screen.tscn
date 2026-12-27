@@ -1,0 +1,220 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_screen.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pages/world_page.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pages/people_page.tscn" id="3_people"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pages/law_page.tscn" id="4_law"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pages/divine_page.tscn" id="5_divine"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogs/slot_dialog.tscn" id="6_slot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogs/pause_menu.tscn" id="7_pause"]
+
+[node name="GameScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.937255, 0.890196, 0.792157, 1)
+
+[node name="Main" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="Main"]
+custom_minimum_size = Vector2(0, 156)
+layout_mode = 2
+theme_type_variation = &"HeaderPanel"
+
+[node name="Margin" type="MarginContainer" parent="Main/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 14
+
+[node name="Row" type="HBoxContainer" parent="Main/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Left" type="VBoxContainer" parent="Main/TopBar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="YearLabel" type="Label" parent="Main/TopBar/Margin/Row/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CreamLabel"
+theme_override_font_sizes/font_size = 48
+text = "第 0 年"
+
+[node name="TurnLabel" type="Label" parent="Main/TopBar/Margin/Row/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CreamSoftLabel"
+text = "第 0 / 12 回合"
+
+[node name="Right" type="VBoxContainer" parent="Main/TopBar/Margin/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DivineLabel" type="Label" parent="Main/TopBar/Margin/Row/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GoldLabel"
+theme_override_font_sizes/font_size = 30
+text = "神恩 10"
+horizontal_alignment = 2
+
+[node name="EnvLabel" type="Label" parent="Main/TopBar/Margin/Row/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CreamSoftLabel"
+text = "丰饶之地"
+horizontal_alignment = 2
+
+[node name="MenuButton" type="Button" parent="Main/TopBar/Margin/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 72)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"HeaderButton"
+text = "菜单"
+
+[node name="PageArea" type="MarginContainer" parent="Main"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 8
+
+[node name="Pages" type="Control" parent="Main/PageArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WorldPage" parent="Main/PageArea/Pages" instance=ExtResource("2_world")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="PeoplePage" parent="Main/PageArea/Pages" instance=ExtResource("3_people")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="LawPage" parent="Main/PageArea/Pages" instance=ExtResource("4_law")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="DivinePage" parent="Main/PageArea/Pages" instance=ExtResource("5_divine")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="BottomNav" type="PanelContainer" parent="Main"]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_type_variation = &"NavPanel"
+
+[node name="Margin" type="MarginContainer" parent="Main/BottomNav"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Tabs" type="HBoxContainer" parent="Main/BottomNav/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WorldTab" type="Button" parent="Main/BottomNav/Margin/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButtonActive"
+text = "世界"
+
+[node name="PeopleTab" type="Button" parent="Main/BottomNav/Margin/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+text = "人物"
+
+[node name="LawTab" type="Button" parent="Main/BottomNav/Margin/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+text = "制度"
+
+[node name="DivineTab" type="Button" parent="Main/BottomNav/Margin/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+text = "神权"
+
+[node name="Toast" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -250.0
+offset_right = -44.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"ToastPanel"
+
+[node name="ToastLabel" type="Label" parent="Toast"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ToastLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ToastTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.2
+one_shot = true
+
+[node name="SaveDialog" parent="." instance=ExtResource("6_slot")]
+unique_name_in_owner = true
+visible = false
+mode = 0
+
+[node name="LoadDialog" parent="." instance=ExtResource("6_slot")]
+unique_name_in_owner = true
+visible = false
+mode = 1
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+unique_name_in_owner = true
+visible = false

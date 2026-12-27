@@ -1,0 +1,10 @@
+# Godot 4 编辑器缓存与导入产物
+.godot/
+*.translation
+
+# 本地导出产物
+build/
+*.tmp
+
+# 临时截图缓存
+.screenshots/

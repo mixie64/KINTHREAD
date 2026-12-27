@@ -1,0 +1,91 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pages/people_page.gd" id="1_script"]
+
+[node name="PeoplePage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "人物与家族"
+
+[node name="StatusCard" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"NoticePanel"
+
+[node name="StatusLabel" type="Label" parent="Scroll/Margin/Content/StatusCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+autowrap_mode = 3
+
+[node name="Phase2Card" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Margin/Content/Phase2Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content/Phase2Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "阶段 2 · 人物模拟"
+
+[node name="Body" type="Label" parent="Scroll/Margin/Content/Phase2Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "· 人物生成与唯一 ID
+· 年龄增长与生命周期状态
+· 健康变化、出生与死亡
+· 人物生平与历史记录"
+autowrap_mode = 3
+
+[node name="Phase3Card" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Margin/Content/Phase3Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content/Phase3Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "阶段 3 · 亲属关系"
+
+[node name="Body" type="Label" parent="Scroll/Margin/Content/Phase3Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "· 血缘、婚姻、收养与照料关系
+· 家族归属与历史关系记录
+· 家族关系图：实线血缘 / 双线婚姻 / 虚线抚养"
+autowrap_mode = 3

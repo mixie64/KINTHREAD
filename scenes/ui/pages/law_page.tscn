@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pages/law_page.gd" id="1_script"]
+
+[node name="LawPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "社会制度"
+
+[node name="StatusCard" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"NoticePanel"
+
+[node name="StatusLabel" type="Label" parent="Scroll/Margin/Content/StatusCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "制度系统尚未接入。阶段 4 完成后，制度规则会直接参与人物与资源计算，而不仅仅是界面文字。"
+autowrap_mode = 3
+
+[node name="Phase4Card" type="PanelContainer" parent="Scroll/Margin/Content"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Margin/Content/Phase4Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Scroll/Margin/Content/Phase4Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "阶段 4 · 三大制度"
+
+[node name="MarriageLabel" type="Label" parent="Scroll/Margin/Content/Phase4Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "婚姻：自由结合 / 一夫一妻 / 家族安排"
+autowrap_mode = 3
+
+[node name="InheritanceLabel" type="Label" parent="Scroll/Margin/Content/Phase4Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "继承：长子继承 / 均分继承 / 母系继承"
+autowrap_mode = 3
+
+[node name="CareLabel" type="Label" parent="Scroll/Margin/Content/Phase4Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "抚养：核心家庭 / 大家族 / 共同体"
+autowrap_mode = 3
+
+[node name="Caption" type="Label" parent="Scroll/Margin/Content/Phase4Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "修改制度将消耗神恩点数；规则生效后可在世界日志中观察后果。"
+autowrap_mode = 3
